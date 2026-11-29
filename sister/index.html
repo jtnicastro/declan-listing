@@ -53,7 +53,7 @@ details{margin-top:10px}details summary{cursor:pointer;color:var(--muted);font-s
 
 <section class="card">
 <h2><span class="num">2</span>Join and post</h2>
-<p class="hint">Do these in order for each group.</p>
+<p class="hint">Do these in order for each group. Already posted: New York City Housing ✓</p>
 <div id="groups"></div>
 <details><summary>If a group asks questions before you can join</summary><p class="quote">"I'm helping my brother find someone to take over his apartment lease in Weehawken."</p></details>
 </section>
@@ -94,9 +94,13 @@ It's a 7th-floor 1BR/1BA in a waterfront building that opened in 2025 (5 Port Im
 Tours in person or over FaceTime. Comment or message me and I'll connect you with my brother right away!`;
 
 const GROUPS=[
- {name:"New York City Housing: Rooms, Sublets & Apartments",url:"https://www.facebook.com/groups/notgypsy/",
+ {name:"Manhattan Housing, Rooms, Apartments, Sublets & Roommates",url:"https://www.facebook.com/groups/463103487221880/",
   title:"Lease takeover: 1BR 10 min from Midtown by ferry, full Manhattan skyline view, $3,687/mo effective (December free)"},
- {name:"Young Females: New York City Apartments, Sublets, Roommates",url:"https://www.facebook.com/groups/1207463126375923/",
+ {name:"APARTMENTS FOR RENT IN NORTH/CENTRAL NEW JERSEY",url:"https://www.facebook.com/groups/671530068450162/",
+  title:"Weehawken 1BR lease takeover at Port Imperial with Manhattan skyline views, $3,687/mo effective (December free)"},
+ {name:"Apartment lease takeover",url:"https://www.facebook.com/groups/1374849649518123/",
+  title:"Lease takeover: 1BR in Weehawken, NJ (10 min ferry to Midtown), $3,687/mo effective, December free"},
+ {name:"Young Females: New York City Apartments, Sublets, Roommates (waiting for approval)",url:"https://www.facebook.com/groups/1207463126375923/",
   title:"1BR lease takeover with a full Manhattan skyline view, 10 min ferry to Midtown, $3,687/mo effective (December free)"}
 ];
 const LIVE=[
@@ -121,7 +125,7 @@ $("saveAll").addEventListener("click",async()=>{
   b.disabled=false});
 
 /* 2. groups */
-const posted=load("posted3",{});
+const posted=load("posted4",{});
 function renderGroups(){
   $("groups").innerHTML=GROUPS.map((g,i)=>'<div class="g'+(posted[i]?' done':'')+'"><h3>'+g.name+'</h3>'+
     '<a class="btn ghost" href="'+g.url+'" target="_blank" rel="noopener">Open the group and tap Join</a>'+
@@ -129,7 +133,7 @@ function renderGroups(){
     '<ol class="steps"><li>In the group, tap <b>Write something…</b></li><li>Press and hold, then tap <b>Paste</b></li><li>Tap <b>Photo</b>, pick the living room photo first, then the rest</li><li>Tap <b>Post</b></li></ol>'+
     '<label class="chk"><input type="checkbox" data-posted="'+i+'"'+(posted[i]?" checked":"")+'> Posted</label></div>').join("");
   document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const g=GROUPS[b.dataset.copy];copy(g.title+"\n\n"+BODY,b,"Copy the post")}));
-  document.querySelectorAll("[data-posted]").forEach(c=>c.addEventListener("change",()=>{posted[c.dataset.posted]=c.checked;store("posted3",posted);renderGroups()}));
+  document.querySelectorAll("[data-posted]").forEach(c=>c.addEventListener("change",()=>{posted[c.dataset.posted]=c.checked;store("posted4",posted);renderGroups()}));
 }
 renderGroups();
 
